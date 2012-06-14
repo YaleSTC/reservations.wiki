@@ -18,3 +18,6 @@ The railscast explains exactly how to implement it, and is in fact the first rai
 * application.css => require dataTables/jquery.dataTables
 * index.html.erb (for categories, equipment_models, equipment_objects, users) and _reservations_list.html.erb => as per the Railscast 340
 * ^^ necessary for the gem to be able to format the tables correctly. really minor edits. (literally just **table#id="__"**, **&lt;thead /&gt;**, and **&lt;tbody /&gt;**)
+
+### Things to watch out for
+* If there are four columns of data and less than three columns are defined in the header, the table will not be sortable. You can fix this by adding lines of blank &lt;th&gt; &lt;/th&gt; tags (for example for the Edit and De-Activate columns).
