@@ -22,4 +22,4 @@ This wiki page is for the planning phase of our Reservations redesign! We'll con
 * We're going to minimize the number of images used in the layout. Current web practices promote, as much as possible, all-CSS layouts.
 * We're going to start using SASS to precompile our CSS. Check it out here: http://sass-lang.com/
 
-If you want to join Team UI, talk to @mnquintana !
+If you want to join Team UI, talk to @mnquintana!
