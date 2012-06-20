@@ -23,3 +23,24 @@ This wiki page is for the planning phase of our Reservations redesign! We'll con
 * We're going to start using SASS to precompile our CSS. Check it out here: http://sass-lang.com/
 
 If you want to join Team UI, talk to @mnquintana!
+
+
+
+
+***
+## STC Dev Survey 6/20/12
+### Likes
+* Cart is in a good location
+
+### Dislikes / Changes
+* "Home" link in sidebar is confusing - it doesn't actually link to Reservations index, but instead to some random link the admin sets. Same is currently true of the header, but since that's pulled from the CLC's CSS that's gonna change anyway.
+* We should have a new color scheme
+* Replace Find It Quickly w/ a real search (hopefully one that searches as you type or autocompletes) [feature][behavior]
+* Ability to remove all of 1 item in cart (currently you must click the X button repeatedly on each item) [feature][behavior]
+* Ability to enter # of items in cart (maybe) [feature][behavior]
+* Header is too damn big
+
+### Other
+* Replace contact link with full-fledged contact form
+* Clearly communicate to user that Catalog is filtered by cart dates
+* Gray out equipment_models when there are 0 available (or some analogous convention to show they aren't available)
