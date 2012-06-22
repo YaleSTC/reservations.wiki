@@ -22,3 +22,4 @@ The railscast explains exactly how to implement it, and is in fact the first rai
 ## Things to watch out for
 * If there are four columns of data and less than three columns are defined in the header, the table will not be sortable. You can fix this by adding lines of blank &lt;th&gt; &lt;/th&gt; tags (for example for the Edit and De-Activate columns).
 * If dataTables is broken, datepicker might also fail. At the present we do not know why this is. Fixing dataTables seems to resolve both.
+* Sorting numbers with HTML formatting (such as links on the Reservations List page) does not work by default; we needed to add the num-html datatype: http://datatables.net/plug-ins/type-detection and http://datatables.net/plug-ins/sorting (Numbers with HTML)
