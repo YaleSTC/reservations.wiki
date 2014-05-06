@@ -1,3 +1,5 @@
+###[GitHub Wiki Showcase](https://github.com/showcases/projects-with-great-wikis)
+
 ###Here's a collection of broad / well-designed GitHub wikis
 
 * [Snowplow](https://github.com/snowplow/snowplow/wiki) - great home page, splits wiki into different "zones", much like we'd probably like to do (e.g. users, managers, developers, etc)
