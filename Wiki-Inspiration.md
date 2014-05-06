@@ -15,3 +15,4 @@
 ---
 
 [GitHub Wiki Documentation](https://help.github.com/articles/about-github-wikis)
+[All GitHub Wiki Help Pages](https://help.github.com/categories/49/articles)
