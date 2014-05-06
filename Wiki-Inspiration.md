@@ -9,10 +9,12 @@
 * [Homebrew](https://github.com/Homebrew/homebrew/wiki)
 
 ###Things I noticed:
+
 * Rust makes good use of a [custom sidebar](https://help.github.com/articles/creating-a-sidebar), but they still have to split / categorize all the pages manually and also maintain a page for each category.
 * Unless you have a small number of pages, some sort of custom navigation / categorization scheme is better than the GitHub default "show all pages" sidebar.
 
----
+###Useful Links:
 
 [GitHub Wiki Documentation](https://help.github.com/articles/about-github-wikis)
+
 [All GitHub Wiki Help Pages](https://help.github.com/categories/49/articles)
