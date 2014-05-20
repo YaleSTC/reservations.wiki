@@ -1,0 +1,1 @@
+The reservations development team maintains a mailing list / group via EliLists (i.e. Google Groups) [here](https://groups.google.com/a/elilists.yale.edu/forum/#!forum/stc-developers-reservations).
