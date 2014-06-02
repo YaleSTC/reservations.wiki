@@ -34,3 +34,16 @@ Check-out/Reservation
 Editing Reservations
 --------------------
 Occasionally a patron will want to come in and renew some equipment that can't be "officially" renenewed, or maybe changes her mind or whatever after check out on the dates. In this case the MT usually will have to manually go through each item's reservation page and edit it, one by one
+
+Wrap-up
+-------
+This is about all I have experience doing; it'd be better to talk to Chris or an Eq-Spec about some more specific uses of the app.
+For me, the main 'thing' that could be improved would be to simply condense the checkout process to fewer steps.
+Possible solution:
+* Some kind of fast-checkout box that takes the item barcode as its main argument and automatically adds the item to the cart (or, if the item is not available, flashes some kind of pop or redirects to the item page). Prepopulate the checkout fields with the specific item barcode.
+* Similarly, or in conjunction, if the checkout date is today, assume that the item isn't being reserved but being checked out.
+* when in "checkout mode" in the above 2 scenarios, there is no need for a "finalize reservation" screen and simply go straight to the checkout/inspect items.
+* the current use for the finalize reservation screen is to double check the dates and user are correct. however, this is mainly only important because the cart doesn't work well and doesn't register the user or dates. so if that latency issue was fixed then the 'finalize reservation' screen isn't so necessary
+* finalize screen is still a good idea for actual reservations
+
+Basically, currently the checkout process inovolves making a reservation for that item and then checking it out. It would be awesome to combine these two steps into a more fluid checkout procedure. As of now it's just kinda clunky (but well, it works.)
