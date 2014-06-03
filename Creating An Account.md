@@ -4,7 +4,7 @@ Creating an Account
 Users
 -----
 
-Anyone with an EliApps account can easily create an account on the Reservations equipment system. Simply navigate to either the Bass Media lab (http://reservations.yale.edu/bmec) or the Art School Equipment Office (ulua.its.yale.edu/art). You will be automatically directed to fill in some typical account information, prompted to read the Terms of Service, and presto! Your Reservations account is set up and ready to be used.
+Anyone with an EliApps account can easily create an account on the Reservations equipment system. Simply navigate to either the Bass Media lab (http://reservations.yale.edu/bmec) or the Art School Equipment Office (http://ulua.its.yale.edu/art). You will be automatically directed to fill in some typical account information, prompted to read the Terms of Service, and presto! Your Reservations account is set up and ready to be used.
 
 Checkout/Media Tech
 -------------------
