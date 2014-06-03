@@ -37,7 +37,7 @@ Occasionally a patron will want to come in and renew some equipment that can't b
 
 Wrap-up
 -------
-This is about all I have experience doing; it'd be better to talk to Chris or an Eq-Spec about some more specific uses of the app.
+This is about all I have experience doing; it'd be better to talk to Chris Medeiros or an Eq-Spec about some more specific uses of the app. (especially more advanced administration; adding/removing items, etc. I have no idea how that is).
 For me, the main 'thing' that could be improved would be to simply condense the checkout process to fewer steps.
 Possible solution:
 * Some kind of fast-checkout box that takes the item barcode as its main argument and automatically adds the item to the cart (or, if the item is not available, flashes some kind of pop or redirects to the item page). Prepopulate the checkout fields with the specific item barcode.
