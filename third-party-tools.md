@@ -5,3 +5,5 @@ This page indexes all third party tools, gems, etc. that are used in Reservation
 * [markdown](https://github.com/YaleSTC/reservations/wiki/Markdown)
 
 If you would like to `add` a page on a third party tool you think could be helpful or have already added to the project, use [this template](https://github.com/YaleSTC/reservations/wiki/Template_function----BASE-ARTICLES-OFF-THIS!!) to format the new page.
+
+For more information on development techniques, tricks, etc. (that are not necessarily third party), see [this](https://github.com/YaleSTC/reservations/wiki/misc-dev-doc) page.
