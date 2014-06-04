@@ -39,4 +39,10 @@ Finally, start the app locally:
 
 ```rails server```
 
-Just point your browser to ```localhost:3000``` to start up your local development instance of Reservations
+Just point your browser to ```localhost:3000``` to start up your local development instance of Reservations.
+
+The Reservations team works primarily using Github issues. Head on over to the reservations [issues](https://github.com/YaleSTC/reservations/issues) page and look for something you want to work on. (Or, if you have a feature idea/unknown bug, open a new issue!). Before you go ahead and make a new branch, be sure to check out the [project naming conventions](https://github.com/YaleSTC/reservations/wiki/Conventions). 
+
+Now that you've got a fresh branch named after your issue, get coding!
+
+You can find more useful developer resources in the sidebar ->
