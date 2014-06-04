@@ -6,4 +6,4 @@
 
 [Developer Tips/Tricks](/YaleSTC/reservations/wiki/dev-doc)
 
-[Misc. Developer Resources](/YaleSTC/reservations/wiki/dev-res)
+[Misc. Developer Resources](https://github.com/YaleSTC/reservations/wiki/Miscellaneous-Developer-Resources)
