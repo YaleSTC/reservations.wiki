@@ -1,4 +1,4 @@
-Welcome to the Reservations wiki!
+###Welcome to the Reservations wiki!
 
 This is the developer wiki, aimed primarily at people who are interested in contributing to the Reservations project (or for current developers trying to fix their broken installation of Reservations).
 
