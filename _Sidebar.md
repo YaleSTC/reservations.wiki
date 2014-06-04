@@ -1,6 +1,6 @@
 [Getting Started](Getting-Started)
 
-[Editing Conventions](Editing-Conventions)
+[Editing Conventions](Conventions)
 
 [Third Party Tools](/YaleSTC/reservations/wiki/third-party-tools)
 
