@@ -6,7 +6,10 @@ A line defining a user permission might look like this:
 
 ```
 if user.role == 'admin'
-can :read, Reservation
+can :manage, Reservation
 end
 ```
+
+The permission line follows the basic format `can|cannot :symbol, resource|:symbol`
+
 
