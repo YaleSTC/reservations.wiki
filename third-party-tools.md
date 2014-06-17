@@ -1,5 +1,6 @@
 This page indexes all third party tools, gems, etc. that are used (or have been suggested) in Reservations. See individual articles for more detailed information on each item.
 
+* [CanCan](https://github.com/YaleSTC/reservations/wiki/CanCan-Authorization)
 * [dataTables](https://github.com/YaleSTC/reservations/wiki/dataTables-(pagination,-sorting,-search))
 * [datepicker](https://github.com/YaleSTC/reservations/wiki/datepicker-(drop-down-calendar))
 * [markdown](https://github.com/YaleSTC/reservations/wiki/Markdown)
