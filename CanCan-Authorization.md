@@ -4,5 +4,7 @@ User permissions are defined in `app/models/ability.rb` In it, CanCan automatica
 
 A line defining a user permission might look like this:
 `if user.role == 'admin'
+
 can :read, Reservation
+
 end`
