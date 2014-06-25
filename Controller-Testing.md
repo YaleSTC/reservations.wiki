@@ -21,5 +21,5 @@ It is worth noting, too, that FactoryGirl cleans up after itself; consequently, 
 The `Cart` object lives in session[:cart]. In order to set it, it needs to be passed as a third argument to the HTTP request verb, e.g.
 
 ```
-get :new, nil, { cart: FactoryGirl.build(:cart_with_items, reserver_id: @user.id)
+get :new, nil, { cart: FactoryGirl.build(:cart_with_items, reserver_id: @user.id) }
 ```
