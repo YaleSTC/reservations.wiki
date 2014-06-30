@@ -1,5 +1,7 @@
 Reservations now has a script for seeding the database with preload data! To run it, enter rake db:seed in the console. Then you can choose how many User, Category, EquipmentModel, and EquipmentObject records you want to create (as many as you want!).
 
+The seed script also has a minimal mode (`rake db:seed minimal=true`) that will autogenerate app configs and admin accounts along with a set of data.
+
 Some things to keep in mind:
 * Can't generate Reservations just yet, unfortunately :(
 * If you're starting with an empty database, you'll need to login first to create the admin. The seed script will throw an error otherwise.
