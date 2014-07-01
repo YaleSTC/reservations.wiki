@@ -3,3 +3,4 @@
 * [Refactoring Resources](https://github.com/YaleSTC/reservations/wiki/Refactoring)
 * [Media Tech Perspective](https://github.com/YaleSTC/reservations/wiki/User-Stories)
 * [Remote Branching](https://github.com/YaleSTC/wiki/wiki/Git-Remote-Branching)
+* [useful vimrc](https://github.com/YaleSTC/reservations/wiki/Useful-vimrc-settings)
