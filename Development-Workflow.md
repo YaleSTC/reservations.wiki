@@ -6,13 +6,15 @@
 3. get coding :-)
 
 ### While working
-* Write tests for significant functionality (see [TDD LINK HERE](#))
+* Write RSpec tests for significant functionality (see [TDD LINK HERE](#))
+* Update factories if necessary
 * Commit often, write short but descriptive commit messages
 * Update the GitHub issue with longer comments
 
 ### Pull Request
 1. Ensure all tests pass
-2. [TODO] check code quality (e.g. [Rubocop](http://batsov.com/rubocop/))
-3. Update Changelog (see [[Changelog Guidelines]])
-4. Issue pull request
+2. Ensure your changes didn't break untested behavior (i.e. seed script in `db/seeds.rb`)
+3. [TODO] check code quality (e.g. [Rubocop](http://batsov.com/rubocop/))
+4. Update Changelog (see [[Changelog Guidelines]])
+5. Issue pull request
   * while possible, convert issue to pull request using [Hub](https://github.com/YaleSTC/wiki/wiki/Hub-Issue-to-Pull-Request-Conversion)
