@@ -14,3 +14,4 @@
 
 * `No dRB server running`? Make sure to run `spork` in another terminal window to drastically improve the speed of rspec
 * Suddenly all the tests are failing? `RAILS_ENV=test rake db:drop && rake db:create && rake db:migrate`
+* Alternatively to the above, you can set your recurring test task to be `rake db:test:prepare && rspec`
