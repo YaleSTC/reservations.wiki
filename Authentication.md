@@ -1,4 +1,4 @@
-# The Basics
+### The Basics
 
 * We're using the `Devise` gem
 * The `CAS_AUTH` environment variable is used to enable CAS authentication
