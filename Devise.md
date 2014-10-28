@@ -1,0 +1,1 @@
+See [Authentication](https://github.com/YaleSTC/reservations/wiki/Authentication).
