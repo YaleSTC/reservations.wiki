@@ -1,6 +1,6 @@
 # Reservations Configuration
 
-In order to configure a deployment of Reservations, there are a number of environment variables that need to be set. We're using [dotenv](#) and [dotenv-deployment](#) to simulate the presence of environment variables for Rails in situations where they aren't actually defined in the system, but these do *not* need to be used. The following document details the environment variables that need to be set and how they are used.
+In order to configure a deployment of Reservations, there are a number of environment variables that need to be set. We're using [dotenv](https://github.com/bkeepers/dotenv) and [dotenv-deployment](https://github.com/bkeepers/dotenv-deployment) to simulate the presence of environment variables for Rails in situations where they aren't actually defined in the system, but these do *not* need to be used. The following document details the environment variables that need to be set and how they are used.
 
 ### Contents:
 * [Authentication](#authentication)
