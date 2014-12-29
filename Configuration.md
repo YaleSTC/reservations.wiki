@@ -8,11 +8,11 @@ In order to configure a deployment of Reservations, there are a number of enviro
 * [Database](#database)
 * [E-Mail](#e-mail)
 * [LDAP](#ldap)
-* [`party_foul`](#party-foul)
+* [`party_foul`](#party_foul)
 
 ## Authentication
 ### `CAS_AUTH`
-The presence of this environment variable determines whether or not to use [CAS](http://en.wikipedia.org/wiki/Central_Authentication_Service) authentication (if it is present / defined to any value, CAS authentication is used). The decision of whether or not to use it should be made even before the initial setup for the application as it will modify the creation of the first user / superuser. The switching of authentication methods from CAS to e-mail/password is not supported by Reservations (for more information see [here](#)).
+The presence of this environment variable determines whether or not to use [CAS](http://en.wikipedia.org/wiki/Central_Authentication_Service) authentication (if it is present / defined to any value, CAS authentication is used). The decision of whether or not to use it should be made even before the initial setup for the application as it will modify the creation of the first user / superuser. The switching of authentication methods from CAS to e-mail/password is not supported by Reservations (for more information see [here](https://github.com/YaleSTC/reservations/wiki/Authentication)). If CAS authentication is used, the following environment variable must be defined.
 
 ### `CAS_BASE_URL`
 This environment variable defines the base url of the CAS authentication server (e.g. `https://secure.its.yale.edu/cas/`). It is only necessary if using CAS authentication.
@@ -24,10 +24,43 @@ This environment variable stores the secret key used by Devise to generate rando
 This environment variable stores the "pepper" used by devise to help generate encrypted passwords. It should be set to a random token Like `DEVISE_SECRET_KEY`. It is only necessary if using e-mail / password authentication.
 
 ## Rails
+### `RAILS_RELATIVE_URL_ROOT`
+This environment variable is used to configure Reservations for subdirectory deployment, e.g `example.com/reservations`. It should be set to the relative location of the application root (e.g. `/reservations`).
+
+### `SECRET_KEY_BASE`
+This environment variable stores the secret key used by Rails to sign cookies / sessions. It should be set to a random token like `DEVISE_SECRET_KEY` and `DEVISE_PEPPER`.
 
 ## Database
+### `RES_DB_NAME`
+This environment variable stores the name of the database that will be used in production (see `config/database.yml.example.production`). A simple example might be `reservations_production`.
+
+### `RES_DB_USERNAME`
+This environment variable stores the MySQL or PostgreSQL username used to access the database.
+
+### `RES_DB_PASSWORD`
+This environment variable stores the MySQL or PostgreSQL password used to acccess the database.
+
+### `RES_DB_HOST`
+This environment variable stores the hostname or location of the MySQL or PostgreSQL database server. For applications where the application server also serves as the database server this might be `localhost`.
 
 ## E-Mail
+### `RES_SMTP_ADDRESS`
+This environment variable stores the hostname or location of the SMTP server used for sending e-mails, e.g. `smtp.example.com`.
+
+### `RES_SMTP_PORT`
+This environment variable stores the port used to talk to the SMTP server, e.g. `587`.
+
+### `RES_SMTP_DOMAIN`
+This environment variable stores the domain used to send e-mails from, e.g. `example.com`.
+
+### `RES_SMTP_AUTH`
+This environment variable determines whether or not the SMTP server accepts authentication. Like `CAS_AUTH`, set it to anything to turn on SMTP authentication. If it is set, the following two environment variables must be defined.
+
+### `RES_SMTP_USERNAME`
+This environment variable stores the username for SMTP authentication. It is only required if `RES_SMTP_AUTH` is set.
+
+### `RES_SMTP_PASSWORD`
+This environment variable stores the password for SMTP authentication. It is only required if `RES_SMTP_AUTH` is set.
 
 ## LDAP
 
