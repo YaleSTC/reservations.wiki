@@ -4,11 +4,11 @@ In order to configure a deployment of Reservations, there are a number of enviro
 
 ### Contents:
 * [Authentication](#authentication)
-* [Rails](#rails) (production only)
-* [Database](#database) (production only)
-* [E-Mail](#e-mail) (production only)
-* [LDAP](#ldap) (production only)
-* [PartyFoul](#partyfoul) (production only)
+* [Rails](#rails) *(production only)*
+* [Database](#database) *(production only)*
+* [E-Mail](#e-mail) *(production only)*
+* [LDAP](#ldap) *(production only)*
+* [PartyFoul](#partyfoul) *(production only)*
 
 ## Authentication
 The first two of these environment variables must be set in all Rails environments (e.g. development, test, and production) in order to use CAS authentication, otherwise e-mail/password authentication will be used (see [here](https://github.com/YaleSTC/reservations/wiki/Authentication) for more details).
