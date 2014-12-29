@@ -8,7 +8,7 @@ In order to configure a deployment of Reservations, there are a number of enviro
 * [Database](#database)
 * [E-Mail](#e-mail)
 * [LDAP](#ldap)
-* [`party_foul`](#party_foul)
+* [PartyFoul](#partyfoul)
 
 ## Authentication
 ### `CAS_AUTH`
@@ -62,6 +62,34 @@ This environment variable stores the username for SMTP authentication. It is onl
 ### `RES_SMTP_PASSWORD`
 This environment variable stores the password for SMTP authentication. It is only required if `RES_SMTP_AUTH` is set.
 
-## LDAP
+### `RAILS_HOST_NAME`
+This environment variable stores the hostname of the Reservations instance, e.g. `example.com`. It is used to ensure that links in e-mails all work correctly.
 
-## `party_foul`
+## LDAP
+### `RES_LDAP_HOST`
+This environment variable stores the hostname or location of the LDAP server for user lookups, e.g. `directory.example.com`.
+
+### `RES_LDAP_PORT`
+This environment variable stores the port used for LDAP user lookups, e.g. `389`.
+
+### `RES_LDAP_BASE`
+This environment variable stores the base used for LDAP lookups, e.g. `o=example.com,ou=People`.
+
+### `RES_LDAP_LOGIN`
+This environment variable stores the LDAP field that corresponds to the username for CAS authentication, e.g. `username`.
+
+### `RES_LDAP_EMAIL`
+This environment variable stores the LDAP field that corresponds to the e-mail for e-mail/password authentication and generalized lookup, e.g. `mail`.
+
+### `RES_LDAP_FIRST_NAME`
+This environment variable stores the LDAP field that corresponds to the first name of a user, e.g. `firstname`.
+
+### `RES_LDAP_LAST_NAME`
+This environment variable stores the LDAP field that corresponds to the last name of a user, e.g. `lastname`.
+
+### `RES_LDAP_NICKNAME`
+This environment variable stores the LDAP field that corresponds to the nickname of a user, e.g. `nickname`.
+
+## PartyFoul
+### `PARTY_FOUL_TOKEN`
+This environment variable stores the GitHub OAuth token used by [PartyFoul](https://github.com/dockyard/party_foul) to create issues on a fork of Reservations when exceptions are caught in production.
