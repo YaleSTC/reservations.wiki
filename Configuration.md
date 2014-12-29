@@ -11,7 +11,7 @@ In order to configure a deployment of Reservations, there are a number of enviro
 * [PartyFoul](#partyfoul) *(production only)*
 
 ## Authentication
-The first two of these environment variables must be set in all Rails environments (e.g. development, test, and production) in order to use CAS authentication, otherwise e-mail/password authentication will be used (see [here](https://github.com/YaleSTC/reservations/wiki/Authentication) for more details).
+The first of these environment variables must be set in all Rails environments (e.g. development, test, and production) in order to use CAS authentication, otherwise e-mail/password authentication will be used (see [here](https://github.com/YaleSTC/reservations/wiki/Authentication) for more details).
 
 ### `CAS_AUTH`
 The presence of this environment variable determines whether or not to use [CAS](http://en.wikipedia.org/wiki/Central_Authentication_Service) authentication (if it is present / defined to any value, CAS authentication is used). The decision of whether or not to use it should be made even before the initial setup for the application as it will modify the creation of the first user / superuser. The switching of authentication methods from CAS to e-mail/password is not supported by Reservations (for more information see [here](https://github.com/YaleSTC/reservations/wiki/Authentication)). If CAS authentication is used, the following environment variable must be defined.
