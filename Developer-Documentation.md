@@ -1,4 +1,4 @@
-* [Deployment Parameters](https://github.com/YaleSTC/reservations/wiki/Deployment)
+* [Deployment Configuration](https://github.com/YaleSTC/reservations/wiki/Configuration)
 * [Config Tips](https://github.com/YaleSTC/reservations/wiki/Config-Tips)
 * [Filling the Database with Dummy Data](https://github.com/YaleSTC/reservations/wiki/Filling-the-Database-with-Dummy-Data)
 * [Refactoring Resources](https://github.com/YaleSTC/reservations/wiki/Refactoring)
