@@ -103,6 +103,7 @@ heroku addons:add scheduler:standard
 
 ### Set config variables and cron jobs
 For more information about the various configuration parameters, see [this page](https://github.com/YaleSTC/reservations/wiki/Configuration).
+
 1. Generate all the secret keys / tokens
 
    ```
