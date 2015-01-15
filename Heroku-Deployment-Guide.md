@@ -1,3 +1,5 @@
+Include two sections, one for Heroku button deployment and one for generalized deployment (e.g. using `rake app:setup` and manual configuration of the application, see [this comment](https://github.com/YaleSTC/reservations/issues/275#issuecomment-69698002)).
+
 Instructions go here:
 
 1. Click on "Deploy to Heroku" button
