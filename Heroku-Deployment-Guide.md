@@ -6,7 +6,7 @@
 
 Deploying to Heroku with the Heroku button is quick, easy, and a great way to get an instance of Reservations up and running quickly. The steps for a fully-functioning deployment are as follows:
 
-## Set up deployment
+### Set up deployment
 1. Click on the "Deploy to Heroku" button in the README
    ![](http://yalestc.github.io/reservations/images/heroku/click_button.png)
 2. Create a Heroku account or sign in to your existing account
@@ -17,7 +17,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 5. Click the "Deploy for Free" button
    ![](http://yalestc.github.io/reservations/images/heroku/click_deploy_button.png)
 
-## Finalize instance configuration
+### Finalize instance configuration
 1. When deployment is finished, click on the "Make your first edit" link
    ![](http://yalestc.github.io/reservations/images/heroku/click_edit_link.png)
 2. Click on the "Settings" link
@@ -36,7 +36,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
    ![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
   * Note that these jobs will consume Heroku resources and can result in your application costing you money. For more information see [here](https://devcenter.heroku.com/articles/scheduler#dyno-hour-costs).
 
-## Edit instance settings
+### Edit instance settings
 1. Visit your instance (`http://my-reservations-app.herokuapp.com`)
 2. Click on the "Sign In" link on the top-right corner
    ![](http://yalestc.github.io/reservations/images/heroku/click_sign_in.png)
@@ -50,21 +50,101 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 7. Click on the "Edit Information" button on the bottom of the page and edit your profile as desired; make sure to change your "Email" and "Password" at a minimum
    ![](http://yalestc.github.io/reservations/images/heroku/edit_profile.png)
 
-## Have fun!
-
+### Have fun!
+* Visit our [documentation site](http://yalestc.github.io/reservations) for instructions on how to use your new app!
 
 # Heroku Toolbelt
 
-Include two sections, one for Heroku button deployment and one for generalized deployment (e.g. using `rake app:setup` and manual configuration of the application, see [this comment](https://github.com/YaleSTC/reservations/issues/275#issuecomment-69698002)).
+If you've got a local copy of Reservations and want to deploy it to Heroku, here are the steps you'll need to follow to install and configure your new instance of the app!
 
-Instructions go here:
+### Initialize Heroku app
+1. Make sure you've installed the [Heroku Toolbelt](https://toolbelt.heroku.com/)
+2. Authenticate using your Heroku credentials
 
-1. Click on "Deploy to Heroku" button
-2. Instructions in Heroku form (w/ screenshots)
-  1. set up app name
-  2. properly enter `RAILS_HOST_NAME`
-3. Post-deployment instructions (screenshots)
-  1. set up e-mail authentication configs
-  2. change the superuser login info / profile
-  3. change the app configs (particularly e-mail)
-  4. schedule cron jobs if desired
+   ```
+heroku login
+   ```
+3. From within the `reservations` directory, create your app
+
+   ```
+heroku create [APP_NAME]
+   ```
+
+   (note that `APP_NAME` is optional)
+4. Push the code to Heroku
+
+   ```
+git push heroku [branch_name:]master
+   ```
+   (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
+
+### Install add-ons and set up database
+1. Install the postgresql add-on for your database
+
+   ```
+heroku addons:add heroku-postgresql
+   ```
+2. Load the database schema
+
+   ```
+heroku run rake db:create && rake db:schema:load
+   ```
+3. Install the mandrill add-on for e-mail
+
+   ```
+heroku addons:add mandrill
+   ```
+
+4. Install the scheduler add-on for cron jobs
+
+   ```
+heroku addons:add scheduler:standard
+   ```
+
+### Set config variables and cron jobs
+For more information about the various configuration parameters, see [this page](https://github.com/YaleSTC/reservations/wiki/Configuration).
+1. Generate all the secret keys / tokens
+
+   ```
+heroku config:set DEVISE_SECRET_KEY="$(bundle exec rake secret)"
+heroku config:set DEVISE_PEPPER="$(bundle exec rake secret)"
+heroku config:set SECRET_KEY_BASE="$(bundle exec rake secret)"
+   ```
+2. Configure the e-mail settings
+
+   ```
+heroku config:set RES_SMTP_DOMAIN=heroku.com
+heroku config:set RES_SMTP_ADDRESS=smtp.mandrillapp.com
+heroku config:set RES_SMTP_PORT=587
+heroku config:set RES_SMTP_AUTH=1
+heroku config:set RES_SMTP_USERNAME="$(heroku config:get MANDRILL_APIKEY)"
+heroku config:set RES_SMTP_PASSWORD="$(heroku config:get MANDRILL_USERNAME)"
+   ```
+3. Configure the hostname for e-mail links
+
+   ```
+heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
+   ```
+4. Set up cron jobs through the Heroku website
+  1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
+  2. Click on the scheduler add-on
+     ![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
+  3. Schedule hourly (`rake run_hourly_tasks`) and daily (`rake run_daily_tasks`) rake tasks
+     ![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
+    * Note that these jobs will consume Heroku resources and can result in your application costing you money.
+
+### Initialize your application settings
+1. Run the following command to go through the application setup script. Follow the prompts to set up your user account and the application settings
+
+   ```
+heroku run rake app:setup
+   ```
+
+2. (Optional) Seed your database with dummy data
+
+   ```
+rake db:seed
+   ```
+
+### Have fun!
+* Visit our [documentation site](http://yalestc.github.io/reservations) for instructions on how to use your new app!
