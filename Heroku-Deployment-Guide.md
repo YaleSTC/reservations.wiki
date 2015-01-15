@@ -32,7 +32,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
    ![](http://yalestc.github.io/reservations/images/heroku/click_resources_button.png)
 7. Click on the "Scheduler" add-on link
    ![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
-8. Schedule hourly and daily rake tasks
+8. Schedule hourly (`rake run_hourly_tasks`) and daily (`rake run_daily_tasks`) rake tasks
    ![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
   * Note that these jobs will consume Heroku resources and can result in your application costing you money. For more information see [here](https://devcenter.heroku.com/articles/scheduler#dyno-hour-costs).
 
