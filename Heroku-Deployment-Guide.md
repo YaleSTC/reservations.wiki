@@ -78,24 +78,19 @@ git push heroku [branch_name:]master
    ```
    (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
 
-### Install add-ons and set up database
+### Install add-ons
 1. Install the postgresql add-on for your database
 
    ```
 heroku addons:add heroku-postgresql
    ```
-2. Load the database schema
-
-   ```
-heroku run rake db:create && rake db:schema:load
-   ```
-3. Install the mandrill add-on for e-mail
+2. Install the mandrill add-on for e-mail
 
    ```
 heroku addons:add mandrill
    ```
 
-4. Install the scheduler add-on for cron jobs
+3. Install the scheduler add-on for cron jobs
 
    ```
 heroku addons:add scheduler:standard
@@ -134,14 +129,28 @@ heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
      [![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
     * Note that these jobs will consume Heroku resources and can result in your application costing you money.
 
+
+5. (Optional) Set up CAS authentication
+
+   ```
+heroku config:set CAS_AUTH=1
+heroku config:set CAS_BASE_URL=https://[YOUR.CAS.URL]
+   ```
+
 ### Initialize your application settings
-1. Run the following command to go through the application setup script. Follow the prompts to set up your user account and the application settings
+1. Create the database and load the schema
+
+   ```
+heroku run rake db:create && rake db:schema:load
+   ```
+
+2. Run the following command to go through the application setup script. Follow the prompts to set up your user account and the application settings
 
    ```
 heroku run rake app:setup
    ```
 
-2. (Optional) Seed your database with dummy data
+3. (Optional) Seed your database with dummy data
 
    ```
 rake db:seed
