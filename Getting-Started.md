@@ -5,7 +5,7 @@ Installing Reservations locally
 
 ###Prerequisites
 You'll need the following to run Reservations:
-* [Ruby 1.9](http://www.ruby-lang.org/), with Bundler ([Help setting up Ruby on Rails](https://github.com/YaleSTC/reservations/wiki/Setting-Up-Your-Environment))
+* [Ruby 2.1](http://www.ruby-lang.org/), with Bundler ([Help setting up Ruby on Rails](https://github.com/YaleSTC/reservations/wiki/Setting-Up-Your-Environment))
 * a database server ([Sqlite](http://www.sqlite.org/), [MySQL](http://www.mysql.com/) or any database supported by Rails)
 * [ImageMagick](http://www.imagemagick.org/script/index.php)
 
