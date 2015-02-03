@@ -1,6 +1,6 @@
 ### Development
 
-* Can't start your rails s due to an execjs runtime error? Make sure `therubyracer` is uncommented out in your gemfile.
+* Can't start your `rails s` due to an execjs runtime error? Make sure `therubyracer` is uncommented out in your gemfile.
 
 * CSS or javascript changes no longer autoloading in development? Rails will serve assets if it finds preexisting files in the pipeline. Try `rake assets:clean`
 
