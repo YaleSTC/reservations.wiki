@@ -131,16 +131,19 @@ heroku config:set RES_SMTP_PASSWORD="$(heroku config:get MANDRILL_USERNAME)"
    ```
 heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
    ```
-4. Set up cron jobs through the Heroku website
+4. Enable static asset serving
+
+   ```
+heroku config:set SERVE_STATIC=1
+   ```
+5. Set up cron jobs through the Heroku website
   1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
   2. Click on the scheduler add-on
      [![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
   3. Schedule hourly (`rake run_hourly_tasks`) and daily (`rake run_daily_tasks`) rake tasks
      [![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
     * Note that these jobs will consume Heroku resources and can result in your application costing you money.
-
-
-5. (Optional) Set up CAS authentication
+6. (Optional) Set up CAS authentication
 
    ```
 heroku config:set CAS_AUTH=1
