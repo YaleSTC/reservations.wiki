@@ -7,8 +7,9 @@ In order to configure a deployment of Reservations, there are a number of enviro
 * [Rails](#rails) *(production only)*
 * [Database](#database) *(production only)*
 * [E-Mail](#e-mail) *(production only)*
-* [LDAP](#ldap) *(production only)*
+* [LDAP](#ldap)
 * [PartyFoul](#partyfoul) *(production only)*
+* [Static Assets](#static-assets) *(production only)*
 
 ## Authentication
 The first of these environment variables must be set in all Rails environments (e.g. development, test, and production) in order to use CAS authentication, otherwise e-mail/password authentication will be used (see [here](https://github.com/YaleSTC/reservations/wiki/Authentication) for more details).
@@ -74,7 +75,10 @@ This environment variable stores the password for SMTP authentication. It is onl
 This environment variable stores the hostname of the Reservations instance, e.g. `example.com`. It is used to ensure that links in e-mails all work correctly.
 
 ## LDAP
-These environment variables only need to be defined in the production Rails environment. If necessary, their default values are defined in `config/secrets.yml`.
+The first of these environment variables must be set in all Rails environments (e.g. development, test, and production) in order to use LDAP user lookup. The remaining environment variables only need to be defined in the production Rails environment. If necessary, their default values are defined in `config/secrets.yml.example`.
+
+### `USE_LDAP`
+This environment variable determines whether or not to enable LDAP user lookup. Like `CAS_AUTH`, set it to anything to turn on LDAP lookup. If it is set, the following eight environment variables must be defined.
 
 ### `RES_LDAP_HOST`
 This environment variable stores the hostname or location of the LDAP server for user lookups, e.g. `directory.example.com`.
@@ -105,3 +109,9 @@ This environment variable only needs to be set in the production Rails environme
 
 ### `PARTY_FOUL_TOKEN`
 This environment variable stores the GitHub OAuth token used by PartyFoul to create issues on a fork of Reservations when exceptions are caught in production.
+
+## Static Assets
+This environment variable only needs to be set in the production Rails environment as it is only used in `config/environments/production.rb`.
+
+### `SERVE_STATIC`
+Set this environment variable to any value to enable static asset serving via Rails (like `CAS_AUTH`). This is primarily used in Heroku deployment; it should not be set in other deployment environments unless it is definitely needed.
