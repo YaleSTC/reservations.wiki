@@ -40,7 +40,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 1. Visit your instance (`http://my-reservations-app.herokuapp.com`)
 2. Click on the "Sign In" link on the top-right corner
    [![](http://yalestc.github.io/reservations/images/heroku/click_sign_in.png)](http://yalestc.github.io/reservations/images/heroku/click_sign_in.png)
-3. Log in with the email `email@email.com` and password `passw0rd`
+3. Log in with the email **email@email.com** and password **passw0rd**
 4. Visit the application settings
    [![](http://yalestc.github.io/reservations/images/heroku/click_settings_link.png)](http://yalestc.github.io/reservations/images/heroku/click_settings_link.png)
 5. Edit the settings to your liking and click on the "Update Settings" button on the bottom of the page; make sure to change the "Admin email" setting to your e-mail address so you receive notifications [screenshot - edit_admin_email.png]
@@ -52,6 +52,16 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 
 ### Have fun!
 * Visit our [documentation site](http://yalestc.github.io/reservations) for instructions on how to use your new app!
+* If you want to clear the database and start fresh, you should run the following from the command line with the Heroku remote set up properly (see [here](https://devcenter.heroku.com/articles/git-clone-heroku-app) for more info):
+  
+  ```
+heroku run rake db:drop
+heroku run rake db:create
+heroku run rake db:schema:load
+heroku run rake app:setup
+  ```
+  
+  Follow the instructions to set up your user profile and application settings and continue from there!
 
 # Heroku Toolbelt
 
