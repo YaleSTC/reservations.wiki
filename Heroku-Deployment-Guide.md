@@ -158,10 +158,10 @@ git push heroku [branch_name:]master
 
 
 ### Initialize your application settings
-1. Create the database and load the schema
+1. Load the database schema
 
    ```
-heroku run rake db:create && rake db:schema:load
+heroku run rake db:schema:load
    ```
 
 2. Run the following command to go through the application setup script. Follow the prompts to set up your user account and the application settings
