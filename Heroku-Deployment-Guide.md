@@ -81,19 +81,14 @@ heroku create [APP_NAME]
    ```
 
    (note that `APP_NAME` is optional)
-4. Install the postgresql add-on for your database
+
+
+### Install add-ons
+1. Install the postgresql add-on for your database
 
    ```
 heroku addons:add heroku-postgresql
    ```
-5. Push the code to Heroku
-
-   ```
-git push heroku [branch_name:]master
-   ```
-   (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
-
-### Install add-ons
 1. Install the mandrill add-on for e-mail
 
    ```
@@ -149,6 +144,13 @@ heroku config:set SERVE_STATIC=1
 heroku config:set CAS_AUTH=1
 heroku config:set CAS_BASE_URL=https://[YOUR.CAS.URL]
    ```
+
+### Push code to heroku
+   ```
+git push heroku [branch_name:]master
+   ```
+   (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
+
 
 ### Initialize your application settings
 1. Create the database and load the schema
