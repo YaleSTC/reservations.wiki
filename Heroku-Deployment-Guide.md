@@ -81,7 +81,12 @@ heroku create [APP_NAME]
    ```
 
    (note that `APP_NAME` is optional)
-4. Push the code to Heroku
+4. Install the postgresql add-on for your database
+
+   ```
+heroku addons:add heroku-postgresql
+   ```
+5. Push the code to Heroku
 
    ```
 git push heroku [branch_name:]master
@@ -89,18 +94,13 @@ git push heroku [branch_name:]master
    (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
 
 ### Install add-ons
-1. Install the postgresql add-on for your database
-
-   ```
-heroku addons:add heroku-postgresql
-   ```
-2. Install the mandrill add-on for e-mail
+1. Install the mandrill add-on for e-mail
 
    ```
 heroku addons:add mandrill
    ```
 
-3. Install the scheduler add-on for cron jobs
+2. Install the scheduler add-on for cron jobs
 
    ```
 heroku addons:add scheduler:standard
