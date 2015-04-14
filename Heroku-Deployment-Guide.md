@@ -43,7 +43,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 3. Log in with the email **`email@email.com`** and password **`passw0rd`**
 4. Visit the application settings
    [![](http://yalestc.github.io/reservations/images/heroku/click_settings_link.png)](http://yalestc.github.io/reservations/images/heroku/click_settings_link.png)
-5. Edit the settings to your liking and click on the "Update Settings" button on the bottom of the page; make sure to change the "Admin email" setting to your e-mail address so you receive notifications [screenshot - edit_admin_email.png]
+5. Edit the settings to your liking and click on the "Update Settings" button on the bottom of the page; make sure to change the "Admin email" setting to your e-mail address so you receive notifications
    [![](http://yalestc.github.io/reservations/images/heroku/edit_admin_email.png)](http://yalestc.github.io/reservations/images/heroku/edit_admin_email.png)
 6. Visit your user profile
    [![](http://yalestc.github.io/reservations/images/heroku/click_profile_link.png)](http://yalestc.github.io/reservations/images/heroku/click_profile_link.png)
