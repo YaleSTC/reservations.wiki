@@ -55,8 +55,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 * If you want to clear the database and start fresh, you should run the following from the command line with the Heroku remote set up properly (see [here](https://devcenter.heroku.com/articles/git-clone-heroku-app) for more info):
   
   ```
-heroku run rake db:drop
-heroku run rake db:create
+heroku pg:reset DATABASE_URL
 heroku run rake db:schema:load
 heroku run rake app:setup
   ```
