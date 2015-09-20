@@ -53,6 +53,9 @@ This environment variable stores the hostname or location of the MySQL or Postgr
 ## E-Mail
 These environment variables only need to be defined in the production Rails environment. If necessary, their default values are defined in `config/secrets.yml`.
 
+### `DISABLE_EMAILS`
+This environment variable can be used to disable *ALL* e-mails sent by Reservations (useful for deployments using the Rails "production" environment on test or staging servers). Like `CAS_AUTH`, set it to any value to disable all e-mails.
+
 ### `RES_SMTP_ADDRESS`
 This environment variable stores the hostname or location of the SMTP server used for sending e-mails, e.g. `smtp.example.com`.
 
