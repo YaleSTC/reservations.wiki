@@ -1,5 +1,6 @@
 * [Deployment Configuration](https://github.com/YaleSTC/reservations/wiki/Configuration)
 * [Heroku Deployment Guide](https://github.com/YaleSTC/reservations/wiki/Heroku-Deployment-Guide)
+* [Capistrano Deployment Guide](https://github.com/YaleSTC/reservations/wiki/Capistrano-Deployment-Guide)
 * [Config Tips](https://github.com/YaleSTC/reservations/wiki/Config-Tips)
 * [Filling the Database with Dummy Data](https://github.com/YaleSTC/reservations/wiki/Filling-the-Database-with-Dummy-Data)
 * [Refactoring Resources](https://github.com/YaleSTC/reservations/wiki/Refactoring)
