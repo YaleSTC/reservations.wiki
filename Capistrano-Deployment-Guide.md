@@ -40,7 +40,7 @@ In brief, the deployment script does the following:
 6. Copies the production `database.yml` template into `config/database.yml`
 7. Renames `config/secrets.yml.example` to `config/secrets.yml` (used to pass-through configuration parameters)
 8. If a GitHub authorization token is specified, renames `config/initializers/party_foul.rb.example` to `config/initializers/party_foul.rb`
-9. Updates the crontab using the whenever gem
+9. Updates the crontab using the whenever gem **production environment only**
 10. Touches the file `tmp/restart.txt` to tell Passenger / Apache to restart
 
 # Testing
