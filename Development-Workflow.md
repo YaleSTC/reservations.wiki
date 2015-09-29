@@ -2,7 +2,9 @@
 1. Make sure GitHub issue exists
 2. Create issue branch
   * naming convention: `[ISSUE NUMBER]_[ABBREVIATED NAME]` (e.g. `528_short_term_cart_fix`)
-  * to create remote branch with tracking follow the commands [here](https://github.com/YaleSTC/wiki/wiki/Git-Remote-Branching)
+  * to create remote branch with tracking run the following: `git push origin master:refs/heads/1234_branch_name`
+
+
 3. get coding :-)
 
 ### While working
