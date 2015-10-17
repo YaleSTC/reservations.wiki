@@ -6,7 +6,7 @@
 - If you run into any issues during the setup process, please let [me](https://github.com/esoterik) know so that I can update this guide!
 
 # A Text Editor
-This can be a controversial subject, but if you don't already have a favorite text editor, we recommend installing [Sublime](http://www.sublimetext.com/), or, if you're feeling up to a challenge (and because the author of this guide is biased), learn to use vim
+This can be a controversial subject, but if you don't already have a favorite text editor, we recommend installing [Sublime](http://www.sublimetext.com/), or, if you're feeling up to a challenge (and because the author of this guide is biased), learn to use [vim](http://www.openvim.com/).
 
 # MySQL
 ## OSX 
@@ -169,5 +169,6 @@ Run Reservations:
 
     rails s
 
-### Thanks
-Thank you to [this](https://gorails.com/setup/osx/10.10-yosemite) OSX rails install guide, and [this]() Ubuntu rails install guide; most of the content of this article is pieced together from them.
+***
+
+Thank you to [this](https://gorails.com/setup/osx/10.10-yosemite) OSX rails install guide, and [this](https://gorails.com/setup/ubuntu/15.04) Ubuntu rails install guide; most of the content of this article is pieced together from them.
