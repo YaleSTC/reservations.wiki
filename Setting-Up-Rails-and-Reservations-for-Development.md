@@ -145,6 +145,8 @@ Setup the database: edit the `config/database.yml` file to include your MySQL ro
       password: YOUR_MYSQL_PASSWORD
       socket: /var/run/mysqld/mysqld.sock
 
+(Note that using the root user isn't the best practice, but this is a guide designed for beginners and using the root user is much simpler.)
+
 Install ruby 2.1.2:
 
     rbenv install 2.1.2
@@ -168,6 +170,26 @@ Use `rake` to build the database:
 Run Reservations:
 
     rails s
+
+# Optional Plugins
+## rbenv-binstubs
+
+Never type `bundle exec` again!
+
+    mkdir -p ~/.rbenv/plugins
+    cd ~/.rbenv/plugins
+    git clone https://github.com/ianheggie/rbenv-binstubs.git 
+    
+Then, in your reservations directory:
+
+   bundle install --binstubs .bundle/bin
+   rbenv rehash
+
+## rbenv-gem-rehash
+
+Never run `rbenv rehash` again!
+
+    git clone https://github.com/sstephenson/rbenv-gem-rehash.git ~/.rbenv/plugins/rbenv-gem-rehash
 
 ***
 
