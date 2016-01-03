@@ -107,6 +107,9 @@ This environment variable stores the LDAP field that corresponds to the last nam
 ### `RES_LDAP_NICKNAME`
 This environment variable stores the LDAP field that corresponds to the nickname of a user, e.g. `nickname`.
 
+### `RES_LDAP_AFFILIATION`
+This environment variable stores a comma-separated list of LDAP fields that are concatenated together to generate the affiliation of a user, e.g. `college,class`
+
 ## PartyFoul
 This environment variable only needs to be set in the production Rails environment as [PartyFoul](https://github.com/dockyard/party_foul) will not be used in the development environment.
 
