@@ -97,7 +97,7 @@ Run the following commands, replacing the placeholders with the information you 
     git config --global user.name "YOUR NAME"
     git config --global user.email "YOUR@EMAIL.com"
 
-Optional, but recommended: set up an [SSH key](https://help.github.com/articles/generating-ssh-keys/)
+Next, set up an [SSH key](https://help.github.com/articles/generating-ssh-keys/)
 
 # Reservations
 Finally, setting up the app itself! First, clone the repository:
