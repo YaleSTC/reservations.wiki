@@ -1,8 +1,18 @@
-### Welcome to the Reservations Heroku deployment guide. Please select which of the following methods you're using to deploy to Heroku: [Heroku button](#heroku-button) or [Heroku toolbelt / CLI](#heroku-toolbelt).
+### Welcome to the Reservations Heroku deployment guide. 
 
 ---
 
-# Heroku Button
+# AWS S3 Setup (REQUIRED)
+
+In order to upload images / documentation for equipment models, you'll need [Amazon S3](https://aws.amazon.com/s3/) for hosting static files. Please hit the "Try Amazon S3 for Free" button on that page to [set up your AWS S3 account](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) and [create an S3 Bucket](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html). You'll also have to [obtain access credentials](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html). Before proceeding, make sure you have your **Bucket Name**, **Access Key ID**, and **Secret Access Key** written down.
+
+---
+
+# Deployment Instructions
+Please select which of the following methods you're using to deploy to Heroku: [Heroku button](#heroku-button) or [Heroku toolbelt / CLI](#heroku-toolbelt).
+
+
+## Heroku Button
 
 Deploying to Heroku with the Heroku button is quick, easy, and a great way to get an instance of Reservations up and running quickly. The steps for a fully-functioning deployment are as follows:
 
@@ -14,11 +24,13 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
    [![](http://yalestc.github.io/reservations/images/heroku/app_name.png)](http://yalestc.github.io/reservations/images/heroku/app_name.png)
 4. Enter the instance hostname for the `RAILS_HOST_NAME` config setting
    [![](http://yalestc.github.io/reservations/images/heroku/host_name.png)](http://yalestc.github.io/reservations/images/heroku/host_name.png)
-5. Click the "Deploy for Free" button
+5. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+   [![](http://yalestc.github.io/reservations/images/heroku/aws.png)](http://yalestc.github.io/reservations/images/heroku/aws.png)
+6. Click the "Deploy for Free" button
    [![](http://yalestc.github.io/reservations/images/heroku/click_deploy_button.png)](http://yalestc.github.io/reservations/images/heroku/click_deploy_button.png)
 
 ### Finalize instance configuration
-1. When deployment is finished, click on the "Make your first edit" link
+1. When deployment is finished, click on the "Manage App" button
    [![](http://yalestc.github.io/reservations/images/heroku/click_edit_link.png)](http://yalestc.github.io/reservations/images/heroku/click_edit_link.png)
 2. Click on the "Settings" link
    [![](http://yalestc.github.io/reservations/images/heroku/click_settings_button.png)](http://yalestc.github.io/reservations/images/heroku/click_settings_button.png)
@@ -26,7 +38,7 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
    [![](http://yalestc.github.io/reservations/images/heroku/reveal_config_vars.png)](http://yalestc.github.io/reservations/images/heroku/reveal_config_vars.png)
 4. Click on the "Edit" button
    [![](http://yalestc.github.io/reservations/images/heroku/edit_config_vars.png)](http://yalestc.github.io/reservations/images/heroku/edit_config_vars.png)
-5. Copy the `MANDRILL_APIKEY` var into the `RES_SMTP_PASSWORD` var and the `MANDRILL_USERNAME` var into the `RES_SMTP_USERNAME` var and click the "Save" button
+5. Copy the `SENDGRID_PASSWORD` var into the `RES_SMTP_PASSWORD` var and the `SENDGRID_USERNAME` var into the `RES_SMTP_USERNAME` var and click the "Save" button
    [![](http://yalestc.github.io/reservations/images/heroku/copy_email_config.png)](http://yalestc.github.io/reservations/images/heroku/copy_email_config.png)
 6. Click on the "Resources" link
    [![](http://yalestc.github.io/reservations/images/heroku/click_resources_button.png)](http://yalestc.github.io/reservations/images/heroku/click_resources_button.png)
@@ -62,7 +74,7 @@ heroku run rake app:setup
   
   Follow the instructions to set up your user profile and application settings and continue from there!
 
-# Heroku Toolbelt
+## Heroku Toolbelt
 
 If you've got a local copy of Reservations and want to deploy it to Heroku, here are the steps you'll need to follow to install and configure your new instance of the app!
 
@@ -96,7 +108,7 @@ heroku addons:add heroku-postgresql
 1. Install the mandrill add-on for e-mail
 
    ```
-heroku addons:add mandrill
+heroku addons:add sendgrid:starter
    ```
 
 2. Install the scheduler add-on for cron jobs
@@ -122,8 +134,8 @@ heroku config:set RES_SMTP_DOMAIN=heroku.com
 heroku config:set RES_SMTP_ADDRESS=smtp.mandrillapp.com
 heroku config:set RES_SMTP_PORT=587
 heroku config:set RES_SMTP_AUTH=1
-heroku config:set RES_SMTP_USERNAME="$(heroku config:get MANDRILL_APIKEY)"
-heroku config:set RES_SMTP_PASSWORD="$(heroku config:get MANDRILL_USERNAME)"
+heroku config:set RES_SMTP_USERNAME="$(heroku config:get SENDGRID_PASSWORD)"
+heroku config:set RES_SMTP_PASSWORD="$(heroku config:get SENDGRID_USERNAME)"
    ```
 3. Configure the hostname for e-mail links
 
@@ -135,7 +147,13 @@ heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
    ```
 heroku config:set SERVE_STATIC=1
    ```
-5. Set up cron jobs through the Heroku website
+5. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+   ```
+heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
+heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
+heroku config:set AWS_SECRET_ACCESS_KEY=[YOUR AWS SECRET ACCESS KEY]
+   ```
+6. Set up cron jobs through the Heroku website
   1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
   2. Click on the scheduler add-on
      [![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
