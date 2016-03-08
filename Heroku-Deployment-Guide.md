@@ -148,6 +148,7 @@ heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
 heroku config:set SERVE_STATIC=1
    ```
 5. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+
    ```
 heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
 heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
