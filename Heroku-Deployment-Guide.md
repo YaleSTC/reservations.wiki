@@ -95,7 +95,7 @@ heroku create [APP_NAME]
 4. Set the custom buildpack (see [here](https://devcenter.heroku.com/articles/buildpacks#using-a-custom-buildpack) for more info)
 
    ```
-heroku config:set BUILDPACK_URL=https://github.com/orenyk/heroku-buildpack-ruby
+heroku buildpacks:set https://github.com/orenyk/heroku-buildpack-ruby
    ```
 
 
