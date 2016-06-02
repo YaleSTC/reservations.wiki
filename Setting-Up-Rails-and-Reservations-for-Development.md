@@ -46,11 +46,11 @@ Setup rbenv to load every time you open a terminal:
 
 Install a ruby version:
 
-    rbenv install 2.2.3
+    rbenv install 2.3.1
 
-Set the default version to `2.2.3`:
+Set the default version to `2.3.1`:
 
-    rbenv global 2.2.3
+    rbenv global 2.3.1
 
 To make sure that rbenv is working, run `which ruby` The result should include `.rbenv/shims/ruby`
 
@@ -81,11 +81,11 @@ Install ruby-build:
 
 Install a ruby version:
 
-    rbenv install 2.2.3
+    rbenv install 2.3.1
 
-Set the default version to `2.2.3`:
+Set the default version to `2.3.1`:
 
-    rbenv global 2.2.3
+    rbenv global 2.3.1
 
 To make sure that rbenv is working, run `which ruby` The result should include `.rbenv/shims/ruby`
 
@@ -147,9 +147,9 @@ Setup the database: edit the `config/database.yml` file to include your MySQL ro
 
 (Note that using the root user isn't the best practice, but this is a guide designed for beginners and using the root user is much simpler.)
 
-Install ruby 2.1.2:
+Install ruby 2.3.1:
 
-    rbenv install 2.1.2
+    rbenv install 2.3.1
 
 Install `bundler`:
 
