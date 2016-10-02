@@ -1,4 +1,4 @@
-[Getting Started](Getting-Started)
+[Getting Started](/YaleSTC/reservations/wiki/Setting-Up-Rails-and-Reservations-for-Development)
 
 [Editing Conventions](Conventions)
 
