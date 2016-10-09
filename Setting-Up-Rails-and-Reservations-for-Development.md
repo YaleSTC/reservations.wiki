@@ -163,7 +163,7 @@ Use `rake` to build the database:
 
     rake db:create
     rake db:migrate
-    rake db:reset fast=true
+    rake db:reset
 
 (Note that the last command populates the database through our seed script.)
 
