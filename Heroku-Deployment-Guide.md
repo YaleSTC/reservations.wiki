@@ -147,21 +147,26 @@ heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
    ```
 heroku config:set SERVE_STATIC=1
    ```
-5. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+5. Set up the gem groups
+
+   ```
+heroku config:set RAILS_GROUPS=heroku
+   ```
+6. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
 
    ```
 heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
 heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
 heroku config:set AWS_SECRET_ACCESS_KEY=[YOUR AWS SECRET ACCESS KEY]
    ```
-6. Set up cron jobs through the Heroku website
+7. Set up cron jobs through the Heroku website
   1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
   2. Click on the scheduler add-on
      [![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
   3. Schedule hourly (`rake run_hourly_tasks`) and daily (`rake run_daily_tasks`) rake tasks
      [![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
     * Note that these jobs will consume Heroku resources and can result in your application costing you money.
-6. (Optional) Set up CAS authentication
+8. (Optional) Set up CAS authentication
 
    ```
 heroku config:set CAS_AUTH=1
