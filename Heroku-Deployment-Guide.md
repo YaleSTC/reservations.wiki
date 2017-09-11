@@ -71,8 +71,8 @@ heroku pg:reset DATABASE_URL
 heroku run rake db:schema:load
 heroku run rake app:setup
   ```
-  
   Follow the instructions to set up your user profile and application settings and continue from there!
+  ```
 
 ## Heroku Toolbelt
 
