@@ -65,56 +65,57 @@ Deploying to Heroku with the Heroku button is quick, easy, and a great way to ge
 ### Have fun!
 * Visit our [documentation site](http://yalestc.github.io/reservations) for instructions on how to use your new app!
 * If you want to clear the database and start fresh, you should run the following from the command line with the Heroku remote set up properly (see [here](https://devcenter.heroku.com/articles/git-clone-heroku-app) for more info):
-  
+
   ```
-heroku pg:reset DATABASE_URL
-heroku run rake db:schema:load
-heroku run rake app:setup
+  heroku pg:reset DATABASE_URL
+  heroku run rake db:schema:load
+  heroku run rake app:setup
   ```
-  Follow the instructions to set up your user profile and application settings and continue from there!
-  ```
+
+Follow the instructions to set up your user profile and application settings and continue from there!
 
 ## Heroku Toolbelt
 
 If you've got a local copy of Reservations and want to deploy it to Heroku, here are the steps you'll need to follow to install and configure your new instance of the app!
 
 ### Initialize Heroku app
+
 1. Make sure you've installed the [Heroku Toolbelt](https://toolbelt.heroku.com/)
 2. Authenticate using your Heroku credentials
+   ```
+   heroku login
+   ```
 
-   ```
-heroku login
-   ```
 3. From within the `reservations` directory, create your app
 
    ```
-heroku create [APP_NAME]
+   heroku create [APP_NAME]
    ```
 
    (note that `APP_NAME` is optional)
 4. Set the custom buildpack (see [here](https://devcenter.heroku.com/articles/buildpacks#using-a-custom-buildpack) for more info)
 
    ```
-heroku buildpacks:set https://github.com/orenyk/heroku-buildpack-ruby
+   heroku buildpacks:set https://github.com/orenyk/heroku-buildpack-ruby
    ```
 
 
 ### Install add-ons
-1. Install the postgresql add-on for your database
+1. Install a MySQL add-on for your database
 
    ```
-heroku addons:add heroku-postgresql
+   heroku addons:add cleardb:ignite
    ```
 1. Install the mandrill add-on for e-mail
 
    ```
-heroku addons:add sendgrid:starter
+   heroku addons:add sendgrid:starter
    ```
 
 2. Install the scheduler add-on for cron jobs
 
    ```
-heroku addons:add scheduler:standard
+   heroku addons:add scheduler:standard
    ```
 
 ### Set config variables and cron jobs
@@ -123,59 +124,65 @@ For more information about the various configuration parameters, see [this page]
 1. Generate all the secret keys / tokens
 
    ```
-heroku config:set DEVISE_SECRET_KEY="$(bundle exec rake secret)"
-heroku config:set DEVISE_PEPPER="$(bundle exec rake secret)"
-heroku config:set SECRET_KEY_BASE="$(bundle exec rake secret)"
+   heroku config:set DEVISE_SECRET_KEY="$(bundle exec rake secret)"
+   heroku config:set DEVISE_PEPPER="$(bundle exec rake secret)"
+   heroku config:set SECRET_KEY_BASE="$(bundle exec rake secret)"
    ```
 2. Configure the e-mail settings
 
    ```
-heroku config:set RES_SMTP_DOMAIN=heroku.com
-heroku config:set RES_SMTP_ADDRESS=smtp.mandrillapp.com
-heroku config:set RES_SMTP_PORT=587
-heroku config:set RES_SMTP_AUTH=1
-heroku config:set RES_SMTP_USERNAME="$(heroku config:get SENDGRID_PASSWORD)"
-heroku config:set RES_SMTP_PASSWORD="$(heroku config:get SENDGRID_USERNAME)"
+   heroku config:set RES_SMTP_DOMAIN=heroku.com
+   heroku config:set RES_SMTP_ADDRESS=smtp.mandrillapp.com
+   heroku config:set RES_SMTP_PORT=587
+   heroku config:set RES_SMTP_AUTH=1
+   heroku config:set RES_SMTP_USERNAME="$(heroku config:get SENDGRID_PASSWORD)"
+   heroku config:set RES_SMTP_PASSWORD="$(heroku config:get SENDGRID_USERNAME)"
    ```
 3. Configure the hostname for e-mail links
 
    ```
-heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
+   heroku config:set RAILS_HOST_NAME=$(heroku info -s | grep web_url | cut -d/ -f3)
    ```
 4. Enable static asset serving
 
    ```
-heroku config:set SERVE_STATIC=1
+   heroku config:set SERVE_STATIC=1
    ```
 5. Set up the gem groups
 
    ```
-heroku config:set RAILS_GROUPS=heroku
+   heroku config:set RAILS_GROUPS=heroku
    ```
-6. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+6. Set up the MySQL credentials
 
    ```
-heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
-heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
-heroku config:set AWS_SECRET_ACCESS_KEY=[YOUR AWS SECRET ACCESS KEY]
+   heroku config:set DATABASE_URL=$(heroku config:get CLEARDB_DATABASE_URL | sed 's/mysql/mysql2/g')
    ```
-7. Set up cron jobs through the Heroku website
+
+7. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+
+   ```
+   heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
+   heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
+   heroku config:set AWS_SECRET_ACCESS_KEY=[YOUR AWS SECRET ACCESS KEY]
+   ```
+8. Set up cron jobs through the Heroku website
   1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
   2. Click on the scheduler add-on
      [![](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/click_scheduler.png)
   3. Schedule hourly (`rake run_hourly_tasks`) and daily (`rake run_daily_tasks`) rake tasks
      [![](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)](http://yalestc.github.io/reservations/images/heroku/configure_scheduler.png)
     * Note that these jobs will consume Heroku resources and can result in your application costing you money.
-8. (Optional) Set up CAS authentication
+9. (Optional) Set up CAS authentication
 
    ```
-heroku config:set CAS_AUTH=1
-heroku config:set CAS_BASE_URL=https://[YOUR.CAS.URL]
+   heroku config:set CAS_AUTH=1
+   heroku config:set CAS_BASE_URL=https://[YOUR.CAS.URL]
    ```
 
 ### Push code to heroku
    ```
-git push heroku [branch_name:]master
+   git push heroku [branch_name:]master
    ```
    (note that you can push a different branch from `master` to Heroku, but you must push it to the `master` branch *on* Heroku)
 
@@ -184,19 +191,19 @@ git push heroku [branch_name:]master
 1. Load the database schema
 
    ```
-heroku run rake db:schema:load
+   heroku run rake db:schema:load
    ```
 
 2. Run the following command to go through the application setup script. Follow the prompts to set up your user account and the application settings
 
    ```
-heroku run rake app:setup
+   heroku run rake app:setup
    ```
 
 3. (Optional) Seed your database with dummy data
 
    ```
-rake db:seed
+   heroku run rake db:seed
    ```
 
 ### Have fun!
