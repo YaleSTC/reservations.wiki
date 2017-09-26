@@ -148,7 +148,7 @@ For more information about the various configuration parameters, see [this page]
 
 ## Heroku Button [NO LONGER WORKS]
 
-Deploying to Heroku with the Heroku button is quick, easy, and a great way to get an instance of Reservations up and running quickly. The steps for a fully-functioning deployment are as follows:
+~~Deploying to Heroku with the Heroku button is quick, easy, and a great way to get an instance of Reservations up and running quickly. The steps for a fully-functioning deployment are as follows:~~ [NO LONGER WORKS]
 
 ### Set up deployment
 1. Click on the "Deploy to Heroku" button in the README
