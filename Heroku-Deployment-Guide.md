@@ -23,14 +23,20 @@ In order to upload images / documentation for equipment models, you'll need [Ama
    git clone https://github.com/YaleSTC/reservations.git
    ```
 
-4. From within the `reservations` directory (you can type `cd reservations`), create your Heroku app
+4. Copy config files (`YOUR_OS` is your operating system abbreviation, i.e. `fedora`, `osx`, or `ubuntu`)
+   ```
+   cp config/database.yml{.example.YOUR_OS,}
+   cp config/secrets.yml{.example,}
+   ```
+
+5. From within the `reservations` directory (you can type `cd reservations`), create your Heroku app
 
    ```
    heroku create [APP_NAME]
    ```
 
    (note that `APP_NAME` is optional)
-5. Set the custom buildpack (see [here](https://devcenter.heroku.com/articles/buildpacks#using-a-custom-buildpack) for more info)
+6. Set the custom buildpack (see [here](https://devcenter.heroku.com/articles/buildpacks#using-a-custom-buildpack) for more info)
 
    ```
    heroku buildpacks:set https://github.com/orenyk/heroku-buildpack-ruby
