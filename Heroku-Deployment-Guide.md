@@ -58,6 +58,11 @@ In order to upload images / documentation for equipment models, you'll need [Ama
 ### Set config variables and cron jobs
 For more information about the various configuration parameters, see [this page](https://github.com/YaleSTC/reservations/wiki/Configuration).
 
+0. Make sure `rake` is installed
+   ```
+   bundle install
+   ```
+
 1. Generate all the secret keys / tokens
 
    ```
@@ -96,7 +101,7 @@ For more information about the various configuration parameters, see [this page]
    heroku config:set DATABASE_URL=$(heroku config:get CLEARDB_DATABASE_URL | sed 's/mysql/mysql2/g')
    ```
 
-7. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details)
+7. Enter your Amazon AWS credentials and S3 bucket name (see [above](#aws-s3-setup-required) for details). Do **not** include the brackets below!
 
    ```
    heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
