@@ -80,11 +80,11 @@ For more information about the various configuration parameters, see [this page]
 
    ```
    heroku config:set RES_SMTP_DOMAIN=heroku.com
-   heroku config:set RES_SMTP_ADDRESS=smtp.mandrillapp.com
+   heroku config:set RES_SMTP_ADDRESS=smtp.sendgrid.net
    heroku config:set RES_SMTP_PORT=587
    heroku config:set RES_SMTP_AUTH=1
-   heroku config:set RES_SMTP_USERNAME="$(heroku config:get SENDGRID_PASSWORD)"
-   heroku config:set RES_SMTP_PASSWORD="$(heroku config:get SENDGRID_USERNAME)"
+   heroku config:set RES_SMTP_USERNAME="$(heroku config:get SENDGRID_USERNAME)"
+   heroku config:set RES_SMTP_PASSWORD="$(heroku config:get SENDGRID_PASSWORD)"
    ```
 3. Configure the hostname for e-mail links
 
