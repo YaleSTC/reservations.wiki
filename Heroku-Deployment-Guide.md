@@ -79,7 +79,7 @@ For more information about the various configuration parameters, see [this page]
 2. Configure the e-mail settings
 
    ```
-   heroku config:set RES_SMTP_DOMAIN=heroku.com
+   heroku config:set RES_SMTP_DOMAIN=herokuapp.com
    heroku config:set RES_SMTP_ADDRESS=smtp.sendgrid.net
    heroku config:set RES_SMTP_PORT=587
    heroku config:set RES_SMTP_AUTH=1
