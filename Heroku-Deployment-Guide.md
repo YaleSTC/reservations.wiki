@@ -4,7 +4,7 @@
 
 # AWS S3 Setup (REQUIRED)
 
-In order to upload images / documentation for equipment models, you'll need [Amazon S3](https://aws.amazon.com/s3/) for hosting static files. Please hit the "Try Amazon S3 for Free" button on that page to [set up your AWS S3 account](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) and [create an S3 Bucket](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html). You'll also have to [obtain access credentials](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html). Before proceeding, make sure you have your **Bucket Name**, **Access Key ID**, and **Secret Access Key** written down.
+In order to upload images / documentation for equipment models, you'll need [Amazon S3](https://aws.amazon.com/s3/) for hosting static files. Please hit the "Try Amazon S3 for Free" button on that page to [set up your AWS S3 account](http://docs.aws.amazon.com/AmazonS3/latest/gsg/SigningUpforS3.html) and [create an S3 Bucket](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html). You'll also have to [obtain access credentials](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html). Before proceeding, make sure you have your **Bucket Name**, **Region**, **Access Key ID**, and **Secret Access Key** written down.
 
 ---
 
@@ -111,9 +111,11 @@ For more information about the various configuration parameters, see [this page]
 
    ```
    heroku config:set S3_BUCKET_NAME=[YOUR S3 BUCKET NAME]
+   heroku config:set AWS_S3_REGION=[YOUR AWS S3 BUCKET REGION]
    heroku config:set AWS_ACCESS_KEY_ID=[YOUR AWS ACCESS KEY ID]
    heroku config:set AWS_SECRET_ACCESS_KEY=[YOUR AWS SECRET ACCESS KEY]
    ```
+
 8. Set up cron jobs through the Heroku website
   1. Visit your application dashboard (`https://dashboard.heroku.com/apps/[APP_NAME]/resources`)
   2. Click on the scheduler add-on
